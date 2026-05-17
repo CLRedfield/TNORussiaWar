@@ -1,0 +1,136 @@
+.map-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  height: 100%;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  padding: 6px 6px 0;
+}
+
+.map-help {
+  max-width: 360px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.map-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.map-toolbar-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mini-button {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.mini-button:hover {
+  border-color: rgba(224, 205, 152, 0.48);
+}
+
+.map-board {
+  position: relative;
+  min-height: 860px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(109, 150, 91, 0.2), transparent 0 20%),
+    radial-gradient(circle at 82% 18%, rgba(88, 103, 130, 0.18), transparent 0 17%),
+    radial-gradient(circle at 60% 76%, rgba(122, 84, 49, 0.16), transparent 0 24%),
+    repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.013) 0 9px, transparent 9px 42px),
+    linear-gradient(180deg, #243026 0%, #1a221b 100%);
+}
+
+.map-board::before,
+.map-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-board::before {
+  background:
+    linear-gradient(120deg, transparent 18%, rgba(255, 255, 255, 0.035) 18.5%, transparent 19%),
+    linear-gradient(38deg, transparent 63%, rgba(255, 255, 255, 0.04) 63.4%, transparent 63.8%);
+}
+
+.map-board::after {
+  background: radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.34) 100%);
+}
+
+.map-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.map-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1200px;
+  height: 860px;
+  transform-origin: 0 0;
+}
+
+.map-links,
+.map-nodes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-links {
+  z-index: 1;
+}
+
+.map-nodes {
+  z-index: 2;
+}
+
+.map-link {
+  stroke: rgba(229, 221, 196, 0.18);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.map-link.contested {
+  stroke: rgba(215, 184, 110, 0.3);
+}
+
+@media (max-width: 1080px) {
+  .map-header {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .map-board {
+    min-height: 720px;
+  }
+}

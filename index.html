@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西俄罗斯格点战争</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./landing.css">
+  <link rel="stylesheet" href="./map.css">
+  <link rel="stylesheet" href="./focus.css">
+</head>
+<body>
+  <div class="landing-screen" id="landing-screen"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">WEST RUSSIA COMMAND / HOTSEAT CAMPAIGN</p>
+        <h1>西俄罗斯格点战争</h1>
+      </div>
+      <div class="view-tabs" id="view-tabs"></div>
+      <div class="topbar-actions">
+        <button id="reset-game" class="ghost-button" type="button">重新开局</button>
+        <button id="end-turn" class="primary-button" type="button">结束回合</button>
+      </div>
+    </header>
+
+    <section class="status-strip" id="status-strip"></section>
+
+    <main class="layout">
+      <aside class="panel panel-left" id="left-panel"></aside>
+      <section class="center-panel" id="center-panel"></section>
+      <aside class="panel panel-right" id="right-panel"></aside>
+    </main>
+  </div>
+
+  <script src="./js/ui/viewTabs.js"></script>
+  <script src="./js/ui/mapViewport.js"></script>
+  <script src="./js/ui/focusTree.js"></script>
+  <script src="./js/ui/landingScreen.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
